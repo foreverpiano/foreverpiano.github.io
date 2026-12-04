@@ -23,6 +23,13 @@
   --serif:       'EB Garamond', 'Source Serif Pro', Georgia, serif;
   --mono:        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Right-column type scale (rem = 16px): lead/bio 21px > title 20px >
+     body 17px > small mono 12px. */
+  --fs-lead:     1.3rem;
+  --fs-title:    1.25rem;
+  --fs-body:     1.0625rem;
+  --fs-small:    0.75rem;
+
   /* Brand colors for the social icon row */
   --c-scholar:   #4285F4;
   --c-github:    #181717;
@@ -228,7 +235,7 @@ a:focus-visible {
 
 .label {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-small);
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -237,7 +244,7 @@ a:focus-visible {
 }
 
 /* ---------- About ---------- */
-.bio p { margin: 0 0 14px; }
+.bio p { margin: 0 0 16px; font-size: var(--fs-lead); line-height: 1.6; }
 .bio p:last-child { margin-bottom: 0; }
 .inst-logo {
   display: inline;
@@ -268,20 +275,20 @@ a:focus-visible {
 }
 .news dt {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-small);
   color: var(--muted);
   letter-spacing: 0.02em;
-  padding-top: 4px;
+  padding-top: 5px;
   font-variant-numeric: tabular-nums;
 }
-.news dd { margin: 0; color: var(--text); }
+.news dd { margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--text); }
 
 /* ---------- Projects ---------- */
 .project { margin-bottom: 24px; }
 .project:last-child { margin-bottom: 0; }
 .project h3 {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: var(--fs-title);
   font-weight: 600;
   line-height: 1.3;
   margin: 0 0 4px;
@@ -313,13 +320,13 @@ a:focus-visible {
 .project h3 .stars-badge:hover svg { fill: var(--text); }
 .project h3 .stars-badge span {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-small);
   color: inherit;
   letter-spacing: 0.02em;
 }
 .project .meta {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-small);
   color: var(--muted);
   margin: 0 0 8px;
   letter-spacing: 0.02em;
@@ -327,12 +334,12 @@ a:focus-visible {
 }
 .project .meta a { color: inherit; }
 .project ul { margin: 0; padding-left: 1.1rem; }
-.project li { margin-bottom: 3px; font-size: 0.95rem; line-height: 1.55; color: var(--text); }
+.project li { margin-bottom: 4px; font-size: var(--fs-body); line-height: 1.6; color: var(--text); }
 .project li:last-child { margin-bottom: 0; }
 
 /* ---------- Hobbies ---------- */
 .hobbies { list-style: none; padding: 0; margin: 0; }
-.hobbies li { margin-bottom: 10px; }
+.hobbies li { margin-bottom: 10px; font-size: var(--fs-body); }
 .hobbies li:last-child { margin-bottom: 0; }
 .hobbies strong { font-weight: 600; }
 
@@ -434,6 +441,7 @@ a:focus-visible {
 @media (max-width: 560px) {
   .page { padding: 60px 20px 40px; }
   body { font-size: 17px; }
+  :root { --fs-lead: 1.15rem; --fs-title: 1.15rem; --fs-body: 1rem; }
   .avatar { width: 92px; height: 92px; }
   h1 { font-size: 1.6rem; }
   .news { grid-template-columns: 1fr; row-gap: 14px; }
