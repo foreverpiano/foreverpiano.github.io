@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <meta name="robots" content="noarchive, noimageindex">
-  <link rel="stylesheet" href="assets/style.css?v=20260703">
+  <link rel="stylesheet" href="assets/style.css?v=20261204">
   <script>
     // Inline before paint to avoid light/dark flash on first load.
     (function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -26,27 +26,27 @@
 
 <main class="page">
 
-  <header>
-    <h1>Hangliang Ding</h1>
-    <p class="subtitle">
-      Research Scientist<span class="sep">·</span>ByteDance Seed
-    </p>
-  </header>
-
-  <section class="home-section about-section">
-    <div class="about-row">
+  <aside class="sidebar">
+    <div class="profile">
       <img class="avatar" src="images/profile.jpeg" alt="Portrait of Hangliang Ding">
-      <div class="bio">
-        <p>
-          I am a Research Scientist at <a href="https://team.doubao.com/en" target="_blank" rel="noopener">ByteDance Seed</a><img class="inst-logo" src="images/logos/bytedance.png" alt="ByteDance Seed"> and a graduate of <a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener">Tsinghua University</a><img class="inst-logo" src="images/logos/tsinghua.png" alt="Tsinghua">. I was fortunate to be advised by <a href="https://cseweb.ucsd.edu/~haozhang/" target="_blank" rel="noopener">Hao Zhang</a><img class="inst-logo" src="images/logos/haoailab.png" alt="HAO AI Lab"> (UCSD), <a href="https://minjiazhang.github.io/" target="_blank" rel="noopener">Minjia Zhang</a><img class="inst-logo" src="images/logos/uiuc.png" alt="UIUC"> (UIUC), and <a href="http://keg.cs.tsinghua.edu.cn/jietang" target="_blank" rel="noopener">Jie Tang</a><img class="inst-logo" src="images/logos/keg.png" alt="KEG"> (THU).
+      <header>
+        <h1>Hangliang Ding</h1>
+        <p class="subtitle">
+          Research Scientist<span class="sep">·</span>ByteDance Seed
         </p>
-        <p>
-          My research focuses on <strong>agentic scientific discovery</strong> in STEM, driven by <strong>self-evolving agents</strong> that keep learning from their own experiments and feedback. Recently, we released <a href="https://edge-bench.org/" target="_blank" rel="noopener">EdgeBench</a>, the first benchmark for measuring how agents learn from real-world environments.
-        </p>
-        <p>
-          I am always excited to exchange ideas and collaborate on research. Feel free to reach out at <span class="email-text">pianoqwz AT gmail DOT com</span>.
-        </p>
-      </div>
+      </header>
+    </div>
+
+    <div class="bio">
+      <p>
+        I am a Research Scientist at <a href="https://team.doubao.com/en" target="_blank" rel="noopener">ByteDance Seed</a><img class="inst-logo" src="images/logos/bytedance.png" alt="ByteDance Seed"> and a graduate of <a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener">Tsinghua University</a><img class="inst-logo" src="images/logos/tsinghua.png" alt="Tsinghua">. I was fortunate to be advised by <a href="https://cseweb.ucsd.edu/~haozhang/" target="_blank" rel="noopener">Hao Zhang</a><img class="inst-logo" src="images/logos/haoailab.png" alt="HAO AI Lab"> (UCSD), <a href="https://minjiazhang.github.io/" target="_blank" rel="noopener">Minjia Zhang</a><img class="inst-logo" src="images/logos/uiuc.png" alt="UIUC"> (UIUC), and <a href="http://keg.cs.tsinghua.edu.cn/jietang" target="_blank" rel="noopener">Jie Tang</a><img class="inst-logo" src="images/logos/keg.png" alt="KEG"> (THU).
+      </p>
+      <p>
+        My research focuses on <strong>agentic scientific discovery</strong> in STEM, driven by <strong>self-evolving agents</strong> that keep learning from their own experiments and feedback. Recently, we released <a href="https://edge-bench.org/" target="_blank" rel="noopener">EdgeBench</a>, the first benchmark for measuring how agents learn from real-world environments.
+      </p>
+      <p>
+        I am always excited to exchange ideas and collaborate on research. Feel free to reach out at <span class="email-text">pianoqwz AT gmail DOT com</span>.
+      </p>
     </div>
 
     <ul class="links-row">
@@ -81,101 +81,105 @@
         </a>
       </li>
     </ul>
-  </section>
+  </aside>
 
-  <section class="home-section">
-    <h2 class="label">News</h2>
-    <dl class="news">
-      <dt>Jul 2026</dt>
-      <dd>Released <em><a href="https://edge-bench.org/" target="_blank" rel="noopener">EdgeBench</a></em>, the first benchmark for learning from real-world environments.</dd>
+  <div class="content">
 
-      <dt>Dec 2025</dt>
-      <dd><em><a href="https://arxiv.org/abs/2502.04507" target="_blank" rel="noopener">Sliding Tile Attention</a></em> deployed in production by <a href="https://arxiv.org/abs/2511.18870" target="_blank" rel="noopener"><strong>Hunyuan Video 1.5</strong></a> and <a href="https://arxiv.org/abs/2510.22200" target="_blank" rel="noopener"><strong>Meituan LongCat Video</strong></a>.</dd>
+    <section class="home-section">
+      <h2 class="label">News</h2>
+      <dl class="news">
+        <dt>Jul 2026</dt>
+        <dd>Released <em><a href="https://edge-bench.org/" target="_blank" rel="noopener">EdgeBench</a></em>, the first benchmark for learning from real-world environments.</dd>
 
-      <dt>May 2025</dt>
-      <dd>Paper <em><a href="https://arxiv.org/abs/2411.18077" target="_blank" rel="noopener">MiniKV</a></em> accepted at <strong>ACL 2025 Findings</strong>.</dd>
+        <dt>Dec 2025</dt>
+        <dd><em><a href="https://arxiv.org/abs/2502.04507" target="_blank" rel="noopener">Sliding Tile Attention</a></em> deployed in production by <a href="https://arxiv.org/abs/2511.18870" target="_blank" rel="noopener"><strong>Hunyuan Video 1.5</strong></a> and <a href="https://arxiv.org/abs/2510.22200" target="_blank" rel="noopener"><strong>Meituan LongCat Video</strong></a>.</dd>
 
-      <dt>Apr 2025</dt>
-      <dd>Papers <em><a href="https://arxiv.org/abs/2502.04507" target="_blank" rel="noopener">Sliding Tile Attention</a></em> and <em><a href="https://arxiv.org/abs/2502.06155" target="_blank" rel="noopener">Efficient-vDiT</a></em> accepted at <strong>ICML 2025</strong>.</dd>
-    </dl>
-  </section>
+        <dt>May 2025</dt>
+        <dd>Paper <em><a href="https://arxiv.org/abs/2411.18077" target="_blank" rel="noopener">MiniKV</a></em> accepted at <strong>ACL 2025 Findings</strong>.</dd>
 
-  <section class="home-section">
-    <h2 class="label">Projects</h2>
+        <dt>Apr 2025</dt>
+        <dd>Papers <em><a href="https://arxiv.org/abs/2502.04507" target="_blank" rel="noopener">Sliding Tile Attention</a></em> and <em><a href="https://arxiv.org/abs/2502.06155" target="_blank" rel="noopener">Efficient-vDiT</a></em> accepted at <strong>ICML 2025</strong>.</dd>
+      </dl>
+    </section>
 
-    <article class="project">
-      <h3><a href="https://edge-bench.org/" target="_blank" rel="noopener">EdgeBench</a></h3>
-      <p class="meta">A benchmark for learning from real-world environments · Jul 2026</p>
-      <ul>
-        <li>The <strong>first benchmark</strong> that measures how agents <strong>learn from real-world environments</strong>.</li>
-        <li>Studies roughly <strong>38,000 hours</strong> of agent interaction across <strong>134 real-world tasks</strong> with ultra-long horizons and rich, multilevel feedback.</li>
-        <li>Environment learning follows a <strong>log-sigmoid scaling law</strong>, with learning speed <strong>doubling every three months</strong>.</li>
-      </ul>
-    </article>
+    <section class="home-section">
+      <h2 class="label">Projects</h2>
 
-    <article class="project">
-      <h3>
-        <a href="https://github.com/hao-ai-lab/FastVideo" target="_blank" rel="noopener">FastVideo</a>
-        <a class="stars-badge" href="https://github.com/hao-ai-lab/FastVideo" aria-label="FastVideo GitHub stars" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
-          <span data-repo="hao-ai-lab/FastVideo"></span>
-        </a>
-      </h3>
-      <p class="meta">Accelerate video diffusion model generation</p>
-      <ul>
-        <li>First open distillation recipes for video DiT, with support for distilling and finetuning state-of-the-art open video DiTs (including Sliding Tile Attention).</li>
-        <li>Scalable training with FSDP, sequence parallelism, and selective activation checkpointing — near-linear scaling to 64 GPUs.</li>
-        <li>Memory-efficient finetuning with LoRA, precomputed latents, and precomputed text embeddings.</li>
-      </ul>
-    </article>
+      <article class="project">
+        <h3><a href="https://edge-bench.org/" target="_blank" rel="noopener">EdgeBench</a></h3>
+        <p class="meta">A benchmark for learning from real-world environments · Jul 2026</p>
+        <ul>
+          <li>The <strong>first benchmark</strong> that measures how agents <strong>learn from real-world environments</strong>.</li>
+          <li>Studies roughly <strong>38,000 hours</strong> of agent interaction across <strong>134 real-world tasks</strong> with ultra-long horizons and rich, multilevel feedback.</li>
+          <li>Environment learning follows a <strong>log-sigmoid scaling law</strong>, with learning speed <strong>doubling every three months</strong>.</li>
+        </ul>
+      </article>
 
-    <article class="project">
-      <h3><a href="https://arxiv.org/abs/2502.04507" target="_blank" rel="noopener">Sliding Tile Attention</a></h3>
-      <p class="meta">Fast tile-level sparse attention for video diffusion · <em>ICML 2025</em></p>
-      <ul>
-        <li>The first hardware-efficient 2D/3D sliding-window attention implementation, achieving <strong>58.79% MFU</strong>.</li>
-        <li>Up to <strong>17× attention speedup</strong> over FlashAttention-2 on video generation.</li>
-        <li><strong>Deployed in production</strong> by <a href="https://arxiv.org/abs/2511.18870" target="_blank" rel="noopener"><strong>Hunyuan Video 1.5</strong></a> and <a href="https://arxiv.org/abs/2510.22200" target="_blank" rel="noopener"><strong>Meituan LongCat Video</strong></a>.</li>
-      </ul>
-    </article>
+      <article class="project">
+        <h3>
+          <a href="https://github.com/hao-ai-lab/FastVideo" target="_blank" rel="noopener">FastVideo</a>
+          <a class="stars-badge" href="https://github.com/hao-ai-lab/FastVideo" aria-label="FastVideo GitHub stars" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+            <span data-repo="hao-ai-lab/FastVideo"></span>
+          </a>
+        </h3>
+        <p class="meta">Accelerate video diffusion model generation</p>
+        <ul>
+          <li>First open distillation recipes for video DiT, with support for distilling and finetuning state-of-the-art open video DiTs (including Sliding Tile Attention).</li>
+          <li>Scalable training with FSDP, sequence parallelism, and selective activation checkpointing — near-linear scaling to 64 GPUs.</li>
+          <li>Memory-efficient finetuning with LoRA, precomputed latents, and precomputed text embeddings.</li>
+        </ul>
+      </article>
 
-    <article class="project">
-      <h3><a href="https://arxiv.org/abs/2502.06155" target="_blank" rel="noopener">Efficient-vDiT</a></h3>
-      <p class="meta">Block-sparse video diffusion with Attention Tile · <em>ICML 2025 @ Es-FoMo</em></p>
-      <ul>
-        <li>Discovered the <em>Attention Tile</em> pattern in 3D-DiT and built an efficient video diffusion pipeline.</li>
-        <li>Achieves <strong>7.8× speedup</strong> on a single GPU through block-sparse kernels and consistency distillation.</li>
-      </ul>
-    </article>
+      <article class="project">
+        <h3><a href="https://arxiv.org/abs/2502.04507" target="_blank" rel="noopener">Sliding Tile Attention</a></h3>
+        <p class="meta">Fast tile-level sparse attention for video diffusion · <em>ICML 2025</em></p>
+        <ul>
+          <li>The first hardware-efficient 2D/3D sliding-window attention implementation, achieving <strong>58.79% MFU</strong>.</li>
+          <li>Up to <strong>17× attention speedup</strong> over FlashAttention-2 on video generation.</li>
+          <li><strong>Deployed in production</strong> by <a href="https://arxiv.org/abs/2511.18870" target="_blank" rel="noopener"><strong>Hunyuan Video 1.5</strong></a> and <a href="https://arxiv.org/abs/2510.22200" target="_blank" rel="noopener"><strong>Meituan LongCat Video</strong></a>.</li>
+        </ul>
+      </article>
 
-    <article class="project">
-      <h3>
-        <a href="https://github.com/THUDM/AgentBench" target="_blank" rel="noopener">AgentBench</a>
-        <a class="stars-badge" href="https://github.com/THUDM/AgentBench" aria-label="AgentBench GitHub stars" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
-          <span data-repo="THUDM/AgentBench"></span>
-        </a>
-      </h3>
-      <p class="meta">Evaluating LLMs as agents · <em>ICLR 2024</em></p>
-      <ul>
-        <li>Classifies real-world browsing options and designs an auto-collected browsing-traces data framework, building a more efficient language-model-driven automated web navigation agent.</li>
-      </ul>
-    </article>
-  </section>
+      <article class="project">
+        <h3><a href="https://arxiv.org/abs/2502.06155" target="_blank" rel="noopener">Efficient-vDiT</a></h3>
+        <p class="meta">Block-sparse video diffusion with Attention Tile · <em>ICML 2025 @ Es-FoMo</em></p>
+        <ul>
+          <li>Discovered the <em>Attention Tile</em> pattern in 3D-DiT and built an efficient video diffusion pipeline.</li>
+          <li>Achieves <strong>7.8× speedup</strong> on a single GPU through block-sparse kernels and consistency distillation.</li>
+        </ul>
+      </article>
 
-  <section class="home-section">
-    <details class="misc-details">
-      <summary><h2 class="label">Miscellaneous</h2></summary>
-      <ul class="hobbies">
-        <li><strong>Guitar.</strong> Lead guitarist of <strong>Prime (素数)</strong>, a math-rock band active in Beijing. Recent <a href="https://www.bilibili.com/video/BV1Lqi6YqExg/" target="_blank" rel="noopener">live performance</a> at Prime Lab.</li>
-        <li><strong>Pingpong.</strong> Member and referee of our department's ping-pong team.</li>
-      </ul>
-    </details>
-  </section>
+      <article class="project">
+        <h3>
+          <a href="https://github.com/THUDM/AgentBench" target="_blank" rel="noopener">AgentBench</a>
+          <a class="stars-badge" href="https://github.com/THUDM/AgentBench" aria-label="AgentBench GitHub stars" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+            <span data-repo="THUDM/AgentBench"></span>
+          </a>
+        </h3>
+        <p class="meta">Evaluating LLMs as agents · <em>ICLR 2024</em></p>
+        <ul>
+          <li>Classifies real-world browsing options and designs an auto-collected browsing-traces data framework, building a more efficient language-model-driven automated web navigation agent.</li>
+        </ul>
+      </article>
+    </section>
 
-  <footer class="site-footer">
-    <p>Last updated: Dec 2026. This website is vibe-coded by <a href="https://hangliang.top" target="_blank" rel="noopener">Hangliang</a>.</p>
-  </footer>
+    <section class="home-section">
+      <details class="misc-details">
+        <summary><h2 class="label">Miscellaneous</h2></summary>
+        <ul class="hobbies">
+          <li><strong>Guitar.</strong> Lead guitarist of <strong>Prime (素数)</strong>, a math-rock band active in Beijing. Recent <a href="https://www.bilibili.com/video/BV1Lqi6YqExg/" target="_blank" rel="noopener">live performance</a> at Prime Lab.</li>
+          <li><strong>Pingpong.</strong> Member and referee of our department's ping-pong team.</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <p>Last updated: Dec 2026. This website is vibe-coded by <a href="https://hangliang.top" target="_blank" rel="noopener">Hangliang</a>.</p>
+    </footer>
+
+  </div>
 
 </main>
 
