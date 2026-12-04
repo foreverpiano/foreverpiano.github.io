@@ -1,7 +1,8 @@
 /* ====================================================================
  * Hangliang Ding — homepage stylesheet
  * Single source of truth. Link this from every page.
- * Palette: neutral grayscale (no chromatic accent).
+ * Palette: warm paper + near-black text, one ink-blue accent used only for
+ *          links, section labels and the photo ring.
  * Type:   EB Garamond (serif body+headings) + JetBrains Mono (labels).
  *
  * Layout (>= 1024px), after the classic academic template:
@@ -12,13 +13,15 @@
  * ==================================================================== */
 
 :root {
-  --bg:          #fafaf9;
-  --text:        #0a0a0a;
-  --muted:       #737373;
-  --rule:        #e5e5e4;
-  --link:        #0a0a0a;
-  --link-hover:  #404040;
-  --avatar-bd:   #e5e5e4;
+  --bg:          #fbf9f4;   /* warm paper */
+  --text:        #1f1d1a;
+  --muted:       #746e66;
+  --rule:        #e8e3d9;
+  --link:        #1f4e8c;   /* ink blue accent */
+  --link-hover:  #163a69;
+  --link-line:   #aebdd0;   /* link underline: accent at ~35% on paper */
+  --accent-soft: rgba(31, 78, 140, 0.16);
+  --avatar-bd:   #acb6c2;
 
   --serif:       'EB Garamond', 'Source Serif Pro', Georgia, serif;
   --mono:        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -33,46 +36,52 @@
   /* Brand colors for the social icon row */
   --c-scholar:   #4285F4;
   --c-github:    #181717;
-  --c-x:         #0a0a0a;
+  --c-x:         #1f1d1a;
   --c-linkedin:  #0A66C2;
   --c-wechat:    #07C160;
 }
 
 [data-theme="dark"] {
-  --bg:          #0f1419;
-  --text:        #e7e9ea;
-  --muted:       #8b98a5;
-  --rule:        #2f3336;
-  --link:        #e7e9ea;
-  --link-hover:  #ffffff;
-  --avatar-bd:   #2f3336;
+  --bg:          #12161c;
+  --text:        #e6e4df;
+  --muted:       #9a9fa8;
+  --rule:        #2a3038;
+  --link:        #8fb4ea;
+  --link-hover:  #b5cdf2;
+  --link-line:   #3e4d64;
+  --accent-soft: rgba(143, 180, 234, 0.22);
+  --avatar-bd:   #48586d;
 
   --c-scholar:   #669df6;
-  --c-github:    #e7e9ea;
-  --c-x:         #e7e9ea;
+  --c-github:    #e6e4df;
+  --c-x:         #e6e4df;
   --c-linkedin:  #4a9eea;
   --c-wechat:    #2fd575;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:          #0f1419;
-    --text:        #e7e9ea;
-    --muted:       #8b98a5;
-    --rule:        #2f3336;
-    --link:        #e7e9ea;
-    --link-hover:  #ffffff;
-    --avatar-bd:   #2f3336;
+    --bg:          #12161c;
+    --text:        #e6e4df;
+    --muted:       #9a9fa8;
+    --rule:        #2a3038;
+    --link:        #8fb4ea;
+    --link-hover:  #b5cdf2;
+    --link-line:   #3e4d64;
+    --accent-soft: rgba(143, 180, 234, 0.22);
+    --avatar-bd:   #48586d;
 
     --c-scholar:   #669df6;
-    --c-github:    #e7e9ea;
-    --c-x:         #e7e9ea;
+    --c-github:    #e6e4df;
+    --c-x:         #e6e4df;
     --c-linkedin:  #4a9eea;
     --c-wechat:    #2fd575;
   }
 }
 
 * { box-sizing: border-box; }
+
+::selection { background: var(--accent-soft); }
 
 html { scroll-behavior: smooth; }
 
@@ -169,7 +178,7 @@ h1 {
   letter-spacing: 0.02em;
   transition: color 0.15s ease;
 }
-a.icon-link:hover, a.icon-link:focus-visible { color: var(--text); }
+a.icon-link:hover, a.icon-link:focus-visible { color: var(--link); }
 .icon-link svg {
   width: 16px;
   height: 16px;
@@ -212,15 +221,15 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: var(--muted);
+  text-decoration-color: var(--link-line);
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 a:hover, a:focus-visible {
   color: var(--link-hover);
-  text-decoration-color: var(--text);
+  text-decoration-color: var(--link-hover);
 }
 a:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--link);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -239,7 +248,7 @@ a:focus-visible {
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--link);
   margin: 0 0 18px;
 }
 
@@ -262,7 +271,7 @@ a:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: var(--muted);
+  text-decoration-color: var(--link-line);
 }
 
 /* ---------- News ---------- */
@@ -298,6 +307,10 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 10px;
 }
+/* Project titles stay ink-black; the accent shows on underline and hover. */
+.project h3 > a:first-child { color: var(--text); }
+.project h3 > a:first-child:hover,
+.project h3 > a:first-child:focus-visible { color: var(--link); text-decoration-color: var(--link); }
 .project h3 .stars-badge {
   display: inline-flex;
   align-items: center;
