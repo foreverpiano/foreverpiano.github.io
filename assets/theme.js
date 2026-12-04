@@ -25,9 +25,11 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bind);
-  } else {
+  // The script tag sits after the button, so bind right away when it exists
+  // instead of waiting for DOMContentLoaded (which third-party scripts can delay).
+  if (document.getElementById('themeToggle') || document.readyState !== 'loading') {
     bind();
+  } else {
+    document.addEventListener('DOMContentLoaded', bind);
   }
 })();

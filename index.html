@@ -7,11 +7,51 @@
   <meta name="description" content="Hangliang Ding — Research Scientist at ByteDance Seed, working on self-evolving agents and agentic scientific discovery.">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://hangliang.top/">
   <meta name="robots" content="noarchive, noimageindex">
-  <link rel="stylesheet" href="assets/style.css?v=20261204f">
+
+  <!-- Link previews (Twitter/X, Slack, Telegram, LinkedIn, Discord, ...) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://hangliang.top/">
+  <meta property="og:site_name" content="Hangliang Ding">
+  <meta property="og:title" content="Hangliang Ding">
+  <meta property="og:description" content="Research Scientist at ByteDance Seed, working on self-evolving agents and agentic scientific discovery.">
+  <meta property="og:image" content="https://hangliang.top/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hangliang Ding — Research Scientist at ByteDance Seed">
+  <meta property="profile:first_name" content="Hangliang">
+  <meta property="profile:last_name" content="Ding">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@_foreverpiano">
+  <meta name="twitter:title" content="Hangliang Ding">
+  <meta name="twitter:description" content="Research Scientist at ByteDance Seed, working on self-evolving agents and agentic scientific discovery.">
+  <meta name="twitter:image" content="https://hangliang.top/images/og.png">
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hangliang Ding",
+    "url": "https://hangliang.top/",
+    "image": "https://hangliang.top/images/profile.jpeg",
+    "jobTitle": "Research Scientist",
+    "worksFor": { "@type": "Organization", "name": "ByteDance Seed", "url": "https://team.doubao.com/en" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tsinghua University", "url": "https://www.tsinghua.edu.cn/" },
+    "knowsAbout": ["Agentic scientific discovery", "Self-evolving agents", "Efficient attention", "Video diffusion models"],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=LxPRowMAAAAJ",
+      "https://github.com/foreverpiano",
+      "https://x.com/_foreverpiano",
+      "https://www.linkedin.com/in/dinghangliang/"
+    ]
+  }
+  </script>
+
+  <!-- Fonts are self-hosted (see assets/style.css); preload the body face. -->
+  <link rel="preload" href="assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=20261205">
   <script>
     // Inline before paint to avoid light/dark flash on first load.
     (function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -76,7 +116,7 @@
     <section class="home-section bio" id="about">
       <h2 class="label">About</h2>
       <p>
-        I am a Research Scientist at <a href="https://team.doubao.com/en" target="_blank" rel="noopener">ByteDance Seed</a><img class="inst-logo" src="images/logos/bytedance.png" alt="ByteDance Seed"> and a graduate of <a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener">Tsinghua University</a><img class="inst-logo" src="images/logos/tsinghua.png" alt="Tsinghua">. I was fortunate to be advised by <a href="https://cseweb.ucsd.edu/~haozhang/" target="_blank" rel="noopener">Hao Zhang</a><img class="inst-logo" src="images/logos/haoailab.png" alt="HAO AI Lab"> (UCSD), <a href="https://minjiazhang.github.io/" target="_blank" rel="noopener">Minjia Zhang</a><img class="inst-logo" src="images/logos/uiuc.png" alt="UIUC"> (UIUC), and <a href="http://keg.cs.tsinghua.edu.cn/jietang" target="_blank" rel="noopener">Jie Tang</a><img class="inst-logo" src="images/logos/keg.png" alt="KEG"> (THU).
+        I am a Research Scientist at <a href="https://team.doubao.com/en" target="_blank" rel="noopener">ByteDance Seed</a><img class="inst-logo" src="images/logos/bytedance.png" alt=""> and a graduate of <a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener">Tsinghua University</a><img class="inst-logo" src="images/logos/tsinghua.png" alt="">. I was fortunate to be advised by <a href="https://cseweb.ucsd.edu/~haozhang/" target="_blank" rel="noopener">Hao Zhang</a><img class="inst-logo" src="images/logos/haoailab.png" alt=""> (UCSD), <a href="https://minjiazhang.github.io/" target="_blank" rel="noopener">Minjia Zhang</a><img class="inst-logo" src="images/logos/uiuc.png" alt=""> (UIUC), and <a href="http://keg.cs.tsinghua.edu.cn/jietang" target="_blank" rel="noopener">Jie Tang</a><img class="inst-logo" src="images/logos/keg.png" alt=""> (THU).
       </p>
       <p>
         My research focuses on <strong>agentic scientific discovery</strong> in STEM, driven by <strong>self-evolving agents</strong> that keep learning from their own experiments and feedback. Recently, we released <a href="https://edge-bench.org/" target="_blank" rel="noopener">EdgeBench</a>, the first benchmark for measuring how agents learn from real-world environments.
@@ -167,7 +207,7 @@
     </section>
 
     <section class="home-section" id="misc">
-      <details class="misc-details">
+      <details class="misc-details" open>
         <summary><h2 class="label">Miscellaneous</h2></summary>
         <ul class="hobbies">
           <li><strong>Guitar.</strong> Lead guitarist of <strong>Prime (素数)</strong>, a math-rock band active in Beijing. Recent <a href="https://www.bilibili.com/video/BV1Lqi6YqExg/" target="_blank" rel="noopener">live performance</a> at Prime Lab.</li>
@@ -184,18 +224,59 @@
 
 </div>
 
-<script src="assets/theme.js"></script>
+<script src="assets/theme.js?v=20261205"></script>
 <script>
-document.querySelectorAll('.stars-badge span[data-repo]').forEach(function(el){
-  fetch('https://api.github.com/repos/'+el.dataset.repo)
-    .then(function(r){return r.json()})
-    .then(function(d){
-      if(d.stargazers_count!=null){
-        var n=d.stargazers_count;
-        el.textContent=n>=1000?(n/1000).toFixed(1)+'k':n;
-      }
-    }).catch(function(){});
-});
+// GitHub star counts: cached in localStorage for a day (the unauthenticated
+// API allows 60 requests/hour per IP and is slow from some regions). A stale
+// cached value is used if the request fails; with no value the badge stays hidden.
+(function(){
+  var DAY=864e5;
+  function fmt(n){return n>=1000?(n/1000).toFixed(1)+'k':String(n);}
+  function show(el,n){el.textContent=fmt(n);el.parentNode.classList.add('ready');}
+  document.querySelectorAll('.stars-badge span[data-repo]').forEach(function(el){
+    var repo=el.dataset.repo, key='gh-stars:'+repo, cached=null;
+    try{cached=JSON.parse(localStorage.getItem(key));}catch(e){}
+    if(cached&&typeof cached.n==='number'){
+      show(el,cached.n);
+      if(Date.now()-cached.t<DAY)return;
+    }
+    fetch('https://api.github.com/repos/'+repo)
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(!d||typeof d.stargazers_count!=='number')return;
+        show(el,d.stargazers_count);
+        try{localStorage.setItem(key,JSON.stringify({n:d.stargazers_count,t:Date.now()}));}catch(e){}
+      }).catch(function(){});
+  });
+})();
+</script>
+<script>
+// Email: click (or Enter/Space) copies the address; the HTML keeps the
+// "AT / DOT" form so scrapers don't get a plain address.
+(function(){
+  var el=document.querySelector('.email-text');
+  if(!el)return;
+  var addr=['pianoqwz','gmail.com'].join('@');
+  el.setAttribute('role','button');
+  el.setAttribute('tabindex','0');
+  el.setAttribute('title','Click to copy email');
+  el.setAttribute('aria-label','Copy email address');
+  var timer;
+  function tip(text){
+    el.setAttribute('data-tip',text);
+    clearTimeout(timer);
+    timer=setTimeout(function(){el.removeAttribute('data-tip');},1600);
+  }
+  function copy(){
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(addr).then(function(){tip('Copied!');},function(){location.href='mailto:'+addr;});
+    }else{
+      location.href='mailto:'+addr;
+    }
+  }
+  el.addEventListener('click',copy);
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();copy();}});
+})();
 </script>
 <script>
 // WeChat QR lightbox: intercept the icon-link click, show the QR in an
@@ -227,7 +308,7 @@ document.querySelectorAll('.stars-badge span[data-repo]').forEach(function(el){
 })();
 </script>
 <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-  <script type='text/javascript' id='mapmyvisitors' src='//mapmyvisitors.com/map.js?d=VNbSYHzCs_b8cvSFaMxWLwaTv7quu1Cna-OCHZ1Up0I&cl=ffffff&w=a'></script>
+  <script async id='mapmyvisitors' src='https://mapmyvisitors.com/map.js?d=VNbSYHzCs_b8cvSFaMxWLwaTv7quu1Cna-OCHZ1Up0I&cl=ffffff&w=a'></script>
 </div>
 
 </body>

@@ -12,6 +12,74 @@
  * Below 1024px the sidebar sits on top and the links wrap into a row.
  * ==================================================================== */
 
+/* ---------- Self-hosted fonts (SIL OFL 1.1, see fonts/OFL-*.txt) ----------
+ * Served from this repo instead of Google Fonts, which is slow or blocked
+ * in mainland China. Latin + Latin Extended subsets only. */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/eb-garamond-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/eb-garamond-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/eb-garamond-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/eb-garamond-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/jetbrains-mono-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 :root {
   --bg:          #fbf9f4;   /* warm paper */
   --text:        #1f1d1a;
@@ -26,8 +94,9 @@
   --serif:       'EB Garamond', 'Source Serif Pro', Georgia, serif;
   --mono:        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Right-column type scale (rem = 16px): lead/bio 21px > title 20px >
-     body 17px > small mono 12px. */
+  /* Right-column type scale (rem = 16px): section heading 28px > lead/bio
+     21px > title 20px > body 17px > small mono 12px. */
+  --fs-heading:  1.75rem;
   --fs-lead:     1.3rem;
   --fs-title:    1.25rem;
   --fs-body:     1.0625rem;
@@ -242,13 +311,14 @@ a:focus-visible {
   padding-top: 30px;
 }
 
+/* Section headings: serif, same face as the name, largest step on the right. */
 .label {
-  font-family: var(--mono);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--link);
+  font-family: var(--serif);
+  font-size: var(--fs-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text);
   margin: 0 0 18px;
 }
 
@@ -272,6 +342,31 @@ a:focus-visible {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: var(--link-line);
+}
+/* Click-to-copy (enabled by JS): the address stays obfuscated in the HTML. */
+.email-text[role="button"] {
+  position: relative;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.email-text[role="button"]:hover,
+.email-text[role="button"]:focus-visible { color: var(--link); text-decoration-color: var(--link); }
+.email-text[role="button"]:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.email-text[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* ---------- News ---------- */
@@ -311,6 +406,8 @@ a:focus-visible {
 .project h3 > a:first-child { color: var(--text); }
 .project h3 > a:first-child:hover,
 .project h3 > a:first-child:focus-visible { color: var(--link); text-decoration-color: var(--link); }
+/* Hidden until JS has a star count, so a bare star never shows. */
+.project h3 .stars-badge:not(.ready) { display: none; }
 .project h3 .stars-badge {
   display: inline-flex;
   align-items: center;
@@ -367,7 +464,7 @@ a:focus-visible {
 .misc-details summary::-webkit-details-marker { display: none; }
 .misc-details summary::after {
   content: '▸';
-  font-size: 0.7rem;
+  font-size: 0.95rem;
   color: var(--muted);
   transition: transform 0.2s ease;
 }
@@ -454,7 +551,7 @@ a:focus-visible {
 @media (max-width: 560px) {
   .page { padding: 60px 20px 40px; }
   body { font-size: 17px; }
-  :root { --fs-lead: 1.15rem; --fs-title: 1.15rem; --fs-body: 1rem; }
+  :root { --fs-heading: 1.5rem; --fs-lead: 1.15rem; --fs-title: 1.15rem; --fs-body: 1rem; }
   .avatar { width: 92px; height: 92px; }
   h1 { font-size: 1.6rem; }
   .news { grid-template-columns: 1fr; row-gap: 14px; }
