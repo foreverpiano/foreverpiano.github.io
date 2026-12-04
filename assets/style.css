@@ -4,23 +4,21 @@
  * Palette: neutral grayscale (no chromatic accent).
  * Type:   EB Garamond (serif body+headings) + JetBrains Mono (labels).
  *
- * Layout (>= 1024px): two columns.
- *   Left  (.sidebar): identity only — photo, name, role, section nav,
- *                     social links pinned to the bottom. Sticky, full height.
- *   Right (.content): about, news, projects, misc, footer. Scrolls.
- * Below 1024px the columns stack and the section nav is hidden.
+ * Layout (>= 1024px), after the classic academic template:
+ *   Left  (.sidebar): one narrow vertical column — round photo, name, role,
+ *                     then affiliation and links, one per line. Sticky.
+ *   Right (.content): all reading text — about, news, projects, misc, footer.
+ * Below 1024px the sidebar sits on top and the links wrap into a row.
  * ==================================================================== */
 
 :root {
   --bg:          #fafaf9;
   --text:        #0a0a0a;
   --muted:       #737373;
-  --faint:       #a3a3a3;
   --rule:        #e5e5e4;
   --link:        #0a0a0a;
   --link-hover:  #404040;
   --avatar-bd:   #e5e5e4;
-  --hover-bg:    rgba(10, 10, 10, 0.035);
 
   --serif:       'EB Garamond', 'Source Serif Pro', Georgia, serif;
   --mono:        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -37,12 +35,10 @@
   --bg:          #0f1419;
   --text:        #e7e9ea;
   --muted:       #8b98a5;
-  --faint:       #5b6670;
   --rule:        #2f3336;
   --link:        #e7e9ea;
   --link-hover:  #ffffff;
   --avatar-bd:   #2f3336;
-  --hover-bg:    rgba(231, 233, 234, 0.045);
 
   --c-scholar:   #669df6;
   --c-github:    #e7e9ea;
@@ -56,12 +52,10 @@
     --bg:          #0f1419;
     --text:        #e7e9ea;
     --muted:       #8b98a5;
-    --faint:       #5b6670;
     --rule:        #2f3336;
     --link:        #e7e9ea;
     --link-hover:  #ffffff;
     --avatar-bd:   #2f3336;
-    --hover-bg:    rgba(231, 233, 234, 0.045);
 
     --c-scholar:   #669df6;
     --c-github:    #e7e9ea;
@@ -89,7 +83,6 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.visually-hidden,
 .bio > .label {
   position: absolute;
   width: 1px; height: 1px;
@@ -102,127 +95,77 @@ body {
 
 /* ---------- Page grid ---------- */
 .page {
-  max-width: 1280px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 64px;
+  padding: 72px 48px 56px;
 }
 
 @media (min-width: 1024px) {
   .page {
-    display: flex;
-    justify-content: space-between;
-    gap: 64px;
-  }
-  .sidebar {
-    position: sticky;
-    top: 0;
-    width: 40%;
-    max-height: 100vh;
-    padding: 96px 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .content {
-    width: 56%;
-    padding: 96px 0;
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    column-gap: 72px;
+    align-items: start;
   }
 }
+@media (min-width: 1024px) and (min-height: 640px) {
+  .sidebar { position: sticky; top: 72px; }
+}
 
-/* ---------- Sidebar: identity ---------- */
+/* ---------- Sidebar: one vertical column ---------- */
 .avatar {
   display: block;
-  width: 132px;
-  aspect-ratio: 518 / 600;
+  width: 168px;
+  height: 168px;
   object-fit: cover;
+  object-position: 50% 28%;
+  border-radius: 50%;
   border: 1px solid var(--avatar-bd);
-  border-radius: 10px;
-  margin-bottom: 28px;
+  padding: 4px;
+  background: var(--bg);
 }
 
 h1 {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 3rem;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  margin: 0 0 12px;
+  font-size: 1.85rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 22px 0 4px;
   color: var(--text);
 }
 
-.subtitle {
+.role {
   font-family: var(--mono);
-  font-size: 0.8rem;
-  font-weight: 400;
+  font-size: 0.78rem;
   letter-spacing: 0.02em;
   color: var(--muted);
   margin: 0;
-  line-height: 1.5;
 }
-.subtitle .sep { margin: 0 0.5em; opacity: 0.55; }
 
-/* ---------- Sidebar: section nav (desktop only) ---------- */
-.toc { display: none; }
-@media (min-width: 1024px) {
-  .toc { display: block; margin-top: 56px; }
-}
-.toc ul { list-style: none; margin: 0; padding: 0; }
-.toc li { margin: 0; }
-.toc a {
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 0;
-  text-decoration: none;
-  color: var(--faint);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transition: color 0.15s ease;
-}
-.toc-line {
-  display: inline-block;
-  width: 32px;
-  height: 1px;
-  margin-right: 16px;
-  background: currentColor;
-  transition: width 0.2s ease;
-}
-.toc a:hover,
-.toc a:focus-visible,
-.toc a.active { color: var(--text); }
-.toc a:hover .toc-line,
-.toc a:focus-visible .toc-line,
-.toc a.active .toc-line { width: 64px; }
-.toc a:focus-visible { outline-offset: 4px; }
-
-/* ---------- Sidebar: social links (pinned to bottom on desktop) ---------- */
 .links-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  align-items: center;
-  margin: 28px 0 0;
-  padding: 0;
   list-style: none;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--rule);
 }
 .links-row li { margin: 0; }
 .icon-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 12px;
+  padding: 5px 0;
   color: var(--muted);
   text-decoration: none;
   font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.01em;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
   transition: color 0.15s ease;
 }
-.icon-link:hover, .icon-link:focus-visible { color: var(--text); }
+a.icon-link:hover, a.icon-link:focus-visible { color: var(--text); }
 .icon-link svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   fill: currentColor;
   flex-shrink: 0;
   transition: fill 0.15s ease;
@@ -277,16 +220,20 @@ a:focus-visible {
 
 /* ---------- Content sections ---------- */
 .home-section { scroll-margin-top: 48px; }
-.home-section + .home-section { margin-top: 64px; }
+.home-section + .home-section {
+  border-top: 1px solid var(--rule);
+  margin-top: 36px;
+  padding-top: 30px;
+}
 
 .label {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 
 /* ---------- About ---------- */
@@ -329,20 +276,9 @@ a:focus-visible {
 }
 .news dd { margin: 0; color: var(--text); }
 
-/* ---------- Projects ----------
- * Each project is a soft card: invisible at rest, tinted on hover.
- * On hover-capable screens the other cards fade so the focus is clear. */
-.project {
-  margin: 0 -20px 4px;
-  padding: 14px 20px;
-  border-radius: 10px;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
-}
+/* ---------- Projects ---------- */
+.project { margin-bottom: 24px; }
 .project:last-child { margin-bottom: 0; }
-@media (hover: hover) {
-  .project:hover { background: var(--hover-bg); }
-  #projects:hover .project:not(:hover) { opacity: 0.55; }
-}
 .project h3 {
   font-family: var(--serif);
   font-size: 1.2rem;
@@ -472,32 +408,40 @@ a:focus-visible {
   :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
 }
 
-/* ---------- Short desktop screens: don't pin a sidebar that can't fit ---------- */
-@media (min-width: 1024px) and (max-height: 680px) {
-  .sidebar { position: static; max-height: none; justify-content: flex-start; }
-  .links-row { margin-top: 48px; }
-}
-
 /* ---------- Stacked layout (tablet / phone) ---------- */
 @media (max-width: 1023px) {
-  .page { max-width: 720px; padding: 72px 32px 56px; }
-  .sidebar { margin-bottom: 48px; }
-  .project { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  .page { max-width: 720px; padding: 64px 32px 48px; }
+  .sidebar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 22px;
+    align-items: center;
+    margin-bottom: 36px;
+  }
+  .avatar { grid-row: 1 / span 2; width: 112px; height: 112px; padding: 3px; }
+  h1 { margin: 0 0 4px; align-self: end; }
+  .role { align-self: start; }
+  .links-row {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    margin-top: 22px;
+    padding-top: 14px;
+  }
 }
 
 @media (max-width: 560px) {
-  .page { padding: 64px 22px 48px; }
+  .page { padding: 60px 20px 40px; }
   body { font-size: 17px; }
-  .avatar { width: 108px; margin-bottom: 22px; }
-  h1 { font-size: 2.3rem; }
-  .subtitle { font-size: 0.76rem; }
-  .home-section + .home-section { margin-top: 56px; }
+  .avatar { width: 92px; height: 92px; }
+  h1 { font-size: 1.6rem; }
   .news { grid-template-columns: 1fr; row-gap: 14px; }
   .news dt { padding-top: 0; margin-bottom: -12px; }
   .theme-toggle { top: 14px; right: 14px; }
 }
 
 @media print {
-  .theme-toggle, .toc { display: none; }
+  .theme-toggle { display: none; }
   body { background: white; color: black; }
 }

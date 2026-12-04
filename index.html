@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <meta name="robots" content="noarchive, noimageindex">
-  <link rel="stylesheet" href="assets/style.css?v=20261204b">
+  <link rel="stylesheet" href="assets/style.css?v=20261204d">
   <script>
     // Inline before paint to avoid light/dark flash on first load.
     (function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -27,21 +27,17 @@
 <div class="page">
 
   <header class="sidebar">
-    <div class="sidebar-top">
-      <img class="avatar" src="images/profile.jpeg" alt="Portrait of Hangliang Ding">
-      <h1>Hangliang Ding</h1>
-      <p class="subtitle">Research Scientist<span class="sep">·</span>ByteDance Seed</p>
-      <nav class="toc" aria-label="Sections">
-        <ul>
-          <li><a href="#about"><span class="toc-line" aria-hidden="true"></span><span class="toc-text">About</span></a></li>
-          <li><a href="#news"><span class="toc-line" aria-hidden="true"></span><span class="toc-text">News</span></a></li>
-          <li><a href="#projects"><span class="toc-line" aria-hidden="true"></span><span class="toc-text">Projects</span></a></li>
-          <li><a href="#misc"><span class="toc-line" aria-hidden="true"></span><span class="toc-text">Miscellaneous</span></a></li>
-        </ul>
-      </nav>
-    </div>
+    <img class="avatar" src="images/profile.jpeg" alt="Portrait of Hangliang Ding">
+    <h1>Hangliang Ding</h1>
+    <p class="role">Research Scientist</p>
 
     <ul class="links-row">
+      <li>
+        <span class="icon-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 2 7v2h20V7L12 2Zm-7 9v7H3v2h18v-2h-2v-7h-2v7h-3v-7h-2v7H9v-7H7v7H5v-7Z"/></svg>
+          ByteDance Seed
+        </span>
+      </li>
       <li>
         <a class="icon-link brand-scholar" href="https://scholar.google.com/citations?user=LxPRowMAAAAJ" aria-label="Google Scholar" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
@@ -228,36 +224,6 @@ document.querySelectorAll('.stars-badge span[data-repo]').forEach(function(el){
     document.body.appendChild(ov);
     requestAnimationFrame(function(){ov.classList.add('open');});
   });
-})();
-</script>
-<script>
-// Sidebar section nav: highlight the section being read; opening
-// "Miscellaneous" from the nav also expands its collapsible block.
-(function(){
-  var links=[].slice.call(document.querySelectorAll('.toc a'));
-  if(!links.length)return;
-  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
-  var misc=document.querySelector('#misc details');
-  links.forEach(function(a){
-    if(a.getAttribute('href')==='#misc'&&misc){
-      a.addEventListener('click',function(){misc.open=true;});
-    }
-  });
-  var ticking=false;
-  function update(){
-    ticking=false;
-    var line=window.innerHeight*0.35, current=0;
-    sections.forEach(function(s,i){ if(s&&s.getBoundingClientRect().top<=line) current=i; });
-    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2) current=sections.length-1;
-    links.forEach(function(a,i){
-      a.classList.toggle('active',i===current);
-      if(i===current)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
-    });
-  }
-  function onScroll(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
-  update();
 })();
 </script>
 <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
